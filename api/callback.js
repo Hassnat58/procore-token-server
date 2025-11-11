@@ -15,16 +15,14 @@ export default async function handler(req, res) {
       redirect_uri: REDIRECT_URI,
     });
 
-    const resp = await axios.post(
+    const response = await axios.post(
       "https://sandbox.procore.com/oauth/token",
       body.toString(),
-      {
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      }
+      { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
     );
 
-    // IMPORTANT: copy the refresh_token from response and store it securely in Vercel env
-    return res.status(200).json(resp.data);
+    // Copy the refresh_token from response and store it in Vercel env
+    return res.status(200).json(response.data);
   } catch (err) {
     console.error(err.response?.data || err.message);
     return res.status(500).json({ error: "Token exchange failed" });
