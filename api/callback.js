@@ -1,6 +1,6 @@
-import axios from "axios";
+const axios = require("axios");
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const { code } = req.query;
   const { CLIENT_ID, CLIENT_SECRET, REDIRECT_URI } = process.env;
 
@@ -21,10 +21,9 @@ export default async function handler(req, res) {
       { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
     );
 
-    // Copy the refresh_token from response and store it in Vercel env
     return res.status(200).json(response.data);
   } catch (err) {
     console.error(err.response?.data || err.message);
     return res.status(500).json({ error: "Token exchange failed" });
   }
-}
+};
